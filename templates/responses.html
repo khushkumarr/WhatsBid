@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrieve Responses</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+    <h2 class="text-center mb-4">Retrieve Vendor Responses</h2>
+    <div class="card p-4 shadow">
+        <form id="responseForm">
+            <label class="form-label">Service:</label>
+            <select name="service" class="form-select mb-3">
+                <option>ML Models</option>
+                <option>GenAI</option>
+                <option>Laptops</option>
+            </select>
+            <button type="submit" class="btn btn-primary w-100">Fetch Responses</button>
+        </form>
+    </div>
+    <div class="mt-4">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Vendor Name</th>
+                    <th>Vendor Email</th>
+                    <th>Service</th>
+                    <th>Proposed Cost</th>
+                    <th>Timeline</th>
+                </tr>
+            </thead>
+            <tbody id="responseTable"></tbody>
+        </table>
+    </div>
+    
+    <script>
+        document.getElementById("responseForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            fetch("/retrieve-responses", { method: "POST", body: new FormData(this) })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("responseTable").innerHTML = data.responses.map(r => 
+                    `<tr><td>${r.vendor_name}</td><td>${r.vendor_email}</td><td>${r.service}</td><td>${r.proposed_cost}</td><td>${r.timeline}</td></tr>`
+                ).join("");
+            });
+        });
+    </script>
+</body>
+</html>
